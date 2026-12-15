@@ -1,0 +1,19 @@
+# CV — Sanghyuk Lee
+
+이상혁(Sanghyuk Lee)의 CV 페이지입니다. 주소: https://forestgeoai.github.io/cv/
+
+## 구성
+| 파일 | 내용 |
+|---|---|
+| `cv.html` | CV 페이지 본문. 사진과 스타일이 모두 이 파일 하나에 들어 있습니다 |
+| `make_pdf.py` | `cv.html`을 인쇄용 스타일로(접힌 목록은 모두 펼쳐서) PDF로 만드는 스크립트 |
+| `.github/workflows/deploy.yml` | `main`에 push 할 때마다 실행되는 배포 작업 |
+
+## 갱신 방법
+`cv.html`만 새 파일로 바꿔서 push 하면 됩니다. 배포 작업이 `cv.html`을 사이트 첫 화면으로 올리고, 같은 내용을 인쇄한 `cv.pdf`를 새로 만들어 "Download PDF" 버튼에 연결합니다. PDF는 배포할 때마다 만들어지므로 저장소에 따로 올리지 않습니다.
+
+## 처음 한 번
+Settings → Pages → Build and deployment → Source를 **GitHub Actions**로 지정합니다.
+
+## 배포가 실패했을 때
+Actions 탭에서 실패한 실행을 열고 "Re-run jobs"를 누릅니다. PDF 단계는 웹 글꼴을 내려받지 못하면 엉뚱한 글꼴로 PDF를 만드는 대신 오류로 멈추도록 되어 있고, 실패한 동안 사이트는 이전 상태로 남습니다.
