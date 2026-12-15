@@ -34,7 +34,8 @@ jobs:
           python-version: "3.12"
 
       # the site is cv.html, served as the front page, a PDF printed from it for the "Download CV" button,
-      # and cv_ko.pdf (the Korean résumé, kept in the repository as a file) for the "한글 이력서" button
+      # cv_ko.pdf (the Korean résumé, kept in the repository as a file) for the "한글 이력서" button,
+      # and papers/ (full-text PDFs behind the small "PDF" buttons next to a paper's DOI)
       - name: Build the site and make cv.pdf
         run: |
           python -m pip install playwright
@@ -42,6 +43,7 @@ jobs:
           mkdir -p _site
           cp cv.html _site/index.html
           cp cv_ko.pdf _site/cv_ko.pdf
+          if [ -d papers ]; then cp -r papers _site/papers; fi
           python make_pdf.py cv.html _site/cv.pdf
 
       - name: Upload site

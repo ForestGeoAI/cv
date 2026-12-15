@@ -7,6 +7,7 @@
 |---|---|
 | `cv.html` | CV 페이지 본문. 사진과 스타일이 모두 이 파일 하나에 들어 있습니다 |
 | `cv_ko.pdf` | 한글 이력서. "한글 이력서 (PDF)" 버튼이 내려주는 파일로, 한글 원본(HWPX)을 PDF로 바꾼 것입니다 |
+| `papers/` | 논문 원문 PDF. 논문 DOI 옆의 "PDF" 버튼이 내려주는 파일로, 파일 이름은 CV 생성 스크립트(`build_cv.py`의 `PAPER_FILES`)에 적힌 이름과 같아야 합니다 |
 | `make_pdf.py` | `cv.html`을 인쇄용 스타일로(접힌 목록은 모두 펼쳐서) PDF로 만드는 스크립트 |
 | `.github/workflows/deploy.yml` | `main`에 push 할 때마다 실행되는 배포 작업 |
 
