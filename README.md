@@ -1,6 +1,6 @@
 # CV — Sanghyuk Lee
 
-이상혁(Sanghyuk Lee)의 CV 페이지입니다. 주소: https://forestgeoai.github.io/cv/
+이상혁(Sanghyuk Lee)의 CV 페이지입니다. 주소: https://forestory.kr/ (Settings → Pages의 Custom domain으로 연결)
 
 ## 구성
 | 파일 | 내용 |
