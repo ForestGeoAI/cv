@@ -9,6 +9,7 @@
 | `cv_ko.pdf` | 한글 이력서. "한글 이력서 (PDF)" 버튼이 내려주는 파일로, 한글 원본(HWPX)을 PDF로 바꾼 것입니다 |
 | `papers/` | 논문 원문 PDF. 논문 DOI 옆의 "PDF" 버튼이 내려주는 파일로, 파일 이름은 CV 생성 스크립트(`build_cv.py`의 `PAPER_FILES`)에 적힌 이름과 같아야 합니다 |
 | `lectures/` | 초청강연·특강 발표자료 PDF. 강연 기관 줄 옆의 "PDF" 버튼이 내려주는 파일로, 강연 일자와 파일 이름의 짝은 `build_cv.py`의 `TALK_FILES`에 적혀 있습니다 |
+| `lectures/cnu-ai-agent-2026/` | 충남대 AI 에이전트 특강(2026.11.10.·11.17.) 강의 사이트. ForestGeoAI/LECTURE 저장소를 복사한 것으로, 원본을 가리키던 링크는 이 폴더 안을 가리키게 바꿨습니다. "Site" 버튼이 새 탭으로 엽니다(`build_cv.py`의 `TALK_SITES`) |
 | `make_pdf.py` | `cv.html`을 인쇄용 스타일로(접힌 목록은 모두 펼쳐서) PDF로 만드는 스크립트 |
 | `.github/workflows/deploy.yml` | `main`에 push 할 때마다 실행되는 배포 작업 |
 
