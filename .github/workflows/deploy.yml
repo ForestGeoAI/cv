@@ -46,6 +46,7 @@ jobs:
           cp cv_ko.pdf _site/cv_ko.pdf
           if [ -d papers ]; then cp -r papers _site/papers; fi
           if [ -d lectures ]; then cp -r lectures _site/lectures; fi
+          if [ -d presentations ]; then cp -r presentations _site/presentations; fi
           python make_pdf.py cv.html _site/cv.pdf
 
       - name: Upload site
