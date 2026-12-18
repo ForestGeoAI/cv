@@ -58,7 +58,7 @@ jobs:
           if [ -d lectures ]; then cp -r lectures _site/lectures; fi
           if [ -d presentations ]; then cp -r presentations _site/presentations; fi
           mkdir -p _site/ecvam
-          (cd _ecvam_src && git log -1 --date=short --format='ECVAM user guide: ForestGeoAI/ECVAM %h (%ad)' && tar --exclude=.git --exclude=.github -cf - .) | (cd _site/ecvam && tar -xf -)
+          (cd _ecvam_src && git log -1 --date=short --format='ECVAM user guide: ForestGeoAI/ECVAM %h (%ad)' >&2 && tar --exclude=.git --exclude=.github -cf - .) | (cd _site/ecvam && tar -xf -)
           python make_pdf.py cv.html _site/cv.pdf
 
       - name: Upload site
