@@ -24,6 +24,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
+      # the ECVAM user guide at forestory.kr/ecvam/ is taken fresh from ForestGeoAI/ECVAM on every deploy,
+      # so a change there shows up at the next CV deploy (or run this workflow by hand: Actions → Deploy CV → Run workflow)
+      - name: Check out the ECVAM user guide
+        uses: actions/checkout@v6
+        with:
+          repository: ForestGeoAI/ECVAM
+          path: _ecvam_src
+          persist-credentials: false
+
       # stops here with a clear message if Pages is not switched on yet (Settings → Pages → Source: GitHub Actions)
       - name: Set up Pages
         uses: actions/configure-pages@v6
@@ -37,7 +46,7 @@ jobs:
       # cv_ko.pdf (the Korean résumé, kept in the repository as a file) for the "한글 이력서" button,
       # and papers/ (full-text PDFs behind the small "PDF" buttons next to a paper's DOI)
       # and lectures/ (talk slides behind the "PDF" buttons in Invited talks)
-      # and ecvam/ (the ECVAM user guide, a copy of ForestGeoAI/ECVAM served at forestory.kr/ecvam/)
+      # and ecvam/ (the ECVAM user guide from ForestGeoAI/ECVAM, served at forestory.kr/ecvam/)
       - name: Build the site and make cv.pdf
         run: |
           python -m pip install playwright
@@ -48,7 +57,8 @@ jobs:
           if [ -d papers ]; then cp -r papers _site/papers; fi
           if [ -d lectures ]; then cp -r lectures _site/lectures; fi
           if [ -d presentations ]; then cp -r presentations _site/presentations; fi
-          if [ -d ecvam ]; then cp -r ecvam _site/ecvam; fi
+          mkdir -p _site/ecvam
+          (cd _ecvam_src && git log -1 --date=short --format='ECVAM user guide: ForestGeoAI/ECVAM %h (%ad)' && tar --exclude=.git --exclude=.github -cf - .) | (cd _site/ecvam && tar -xf -)
           python make_pdf.py cv.html _site/cv.pdf
 
       - name: Upload site

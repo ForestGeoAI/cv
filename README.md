@@ -11,7 +11,7 @@
 | `lectures/` | 초청강연·특강 발표자료 PDF. 강연 기관 줄 옆의 "PDF" 버튼이 내려주는 파일로, 강연 일자와 파일 이름의 짝은 `build_cv.py`의 `TALK_FILES`에 적혀 있습니다 |
 | `lectures/cnu-ai-agent-2026/` | 충남대 AI 에이전트 특강(2026.11.10.·11.17.) 강의 사이트. ForestGeoAI/LECTURE 저장소를 복사한 것으로, 원본을 가리키던 링크는 이 폴더 안을 가리키게 바꿨습니다. "Site" 버튼이 새 탭으로 엽니다(`build_cv.py`의 `TALK_SITES`) |
 | `presentations/` | 학회발표 포스터·발표자료·초록 PDF 29건. 해외 학회 발표와, 2022년 이후 국내 발표 중 이상혁 제1저자인 것에만 "PDF" 버튼이 보이고 나머지는 올려만 둡니다. 시트 행(일자·제목)과 파일 이름의 짝은 `build_cv.py`의 `PRES_FILES`에 있습니다. 20MB가 넘던 스캔 포스터 5건은 웹용으로 줄인 사본입니다 |
-| `ecvam/` | 국토환경성평가지도 활용안내 사이트(forestory.kr/ecvam/). ForestGeoAI/ECVAM 저장소(1244edb, 2026-11-09)를 그대로 복사한 것으로, 사이트 안 링크가 모두 상대경로라 고친 곳은 없습니다. 원본을 고치면 다시 복사해야 반영됩니다 |
+| (ECVAM 저장소) | forestory.kr/ecvam/ 의 국토환경성평가지도 활용안내 사이트는 이 저장소에 두지 않고, 배포할 때마다 ForestGeoAI/ECVAM 저장소의 최신본을 가져와 `_site/ecvam/`에 넣습니다(`deploy.yml`). ECVAM만 고친 뒤 바로 반영하려면 Actions → Deploy CV → Run workflow |
 | `make_pdf.py` | `cv.html`을 인쇄용 스타일로(접힌 목록은 모두 펼쳐서) PDF로 만드는 스크립트 |
 | `.github/workflows/deploy.yml` | `main`에 push 할 때마다 실행되는 배포 작업 |
 
